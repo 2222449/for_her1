@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reflections | The Journey</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --bg: #0a0a0c; 
+            --accent-primary: #64ffda; 
+            --accent-secondary: #f48fb1; 
+            --glass: rgba(255, 255, 255, 0.05); 
+            --text-main: #e0e0e0; 
+            --text-dim: #b0b0b0; 
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        
+        body { 
+            background-color: var(--bg); 
+            color: var(--text-main); 
+            font-family: 'Inter', sans-serif; 
+            overflow-x: hidden; 
+        }
+
+        canvas { position: fixed; inset: 0; z-index: -1; opacity: 0.5; }
+
+        /* NAVIGATION BAR (Same as Roadmap) */
+        .nav-menu {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            display: flex;
+            gap: 20px;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 10px 25px;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-menu a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .nav-menu a.active, .nav-menu a:hover { color: var(--accent-primary); }
+
+        /* SECTION STYLING (Same as Roadmap) */
+        section {
+            min-height: 100vh;
+            padding: 100px 20px;
+            max-width: 1000px; /* Same as Roadmap */
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem); /* Same as Roadmap */
+            text-align: center;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .glass-card { 
+            width: 100%;
+            background: var(--glass); 
+            backdrop-filter: blur(10px); 
+            border-radius: 20px; 
+            padding: 40px; 
+            border: 1px solid rgba(255,255,255,0.1); 
+            transition: 0.3s;
+        }
+
+        .timeline-tag {
+            font-family: 'Fira Code', monospace;
+            color: var(--accent-primary);
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+            display: block;
+            text-transform: lowercase;
+        }
+
+        h2 { color: #fff; margin-bottom: 15px; font-family: 'Inter', sans-serif; }
+        p { color: var(--text-dim); line-height: 1.8; }
+
+        .hidden { opacity: 0; transform: translateY(30px); transition: 1s ease; }
+        .show { opacity: 1; transform: translateY(0); }
+
+        .timeline-line {
+            width: 2px;
+            height: 80px;
+            background: linear-gradient(to bottom, var(--accent-primary), transparent);
+            margin: 0 auto;
+        }
+
+        footer { padding: 40px; text-align: center; font-size: 0.8rem; color: var(--text-dim); }
+
+        /* --- MOBILE RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .nav-menu { width: 90%; top: auto; bottom: 20px; padding: 12px 15px; justify-content: space-around; }
+            section { padding: 60px 15px; }
+            .hero h1 { font-size: 2.2rem; }
+            .glass-card { padding: 25px 20px; }
+            footer { padding-bottom: 100px; }
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+
+<nav class="nav-menu">
+    <a href="home.html">Roadmap</a>
+    <a href="reflections.html" class="active">Reflections</a>
+    <a href="vault.html">Vault</a>
+    <a href="message.html">Message</a>
+</nav>
+
+<section class="hero show">
+    <h1>Our Story.log()</h1>
+    <p style="color: var(--accent-primary); font-family: 'Fira Code';">system.status("Memory_Archive");</p>
+</section>
+
+<div class="timeline-line"></div>
+
+<section class="hidden">
+    <div class="glass-card">
+        <span class="timeline-tag">> Day_01.glimpse()</span>
+        <h2>Before the first bell...</h2>
+        <p>I remember it clearly. Before heading into my own class, I saw you standing right outside your classroom. You looked so excited, full of energy for the new journey ahead. In that moment, I just thought, <i>"She's different."</i> There was a genuine spark in your eyes that caught my attention instantly.</p>
+    </div>
+</section>
+
+<div class="timeline-line"></div>
+
+<section class="hidden">
+    <div class="glass-card">
+        <span class="timeline-tag">> Event.major_intro()</span>
+        <h2>Where attraction met respect.</h2>
+        <p>Watching you that day changed everything. It wasn't just about how you looked; it was your intelligence. The way you carried yourself showed such a brilliant mind. That’s when my curiosity turned into real attraction. It’s rare to find beauty and brains in such a perfect balance, ji.</p>
+    </div>
+</section>
+
+<div class="timeline-line"></div>
+
+<section class="hidden">
+    <div class="glass-card">
+        <span class="timeline-tag">> Routine.daily_walk()</span>
+        <h2>Hostel walks & Unspoken words.</h2>
+        <p>After that, seeing you became the highlight of my routine. Every day, while walking back from the university to the hostel, I’d look for you. Every time I saw you on that path, I felt this strong urge to come up and talk to you. There's so much I want to say, so many conversations I've played out in my head.</p>
+    </div>
+</section>
+
+<div class="timeline-line"></div>
+
+<section class="hidden">
+    <div class="glass-card" style="border-left: 4px solid var(--accent-secondary);">
+        <span class="timeline-tag">> Final_Thought.exe</span>
+        <h2>Why I built this...</h2>
+        <p>As a senior, I’ve seen many students come and go, but your presence stayed with me. I wanted to use my skills to create this space for you—partly to guide you through your first semester, and partly because "thank you for being you" felt too small for a simple text message.</p>
+    </div>
+</section>
+
+<footer>
+    MEMORY_BUFFER • 2026 • STATUS: COMPLETED
+</footer>
+
+<script>
+    // Canvas & Animation Script
+    const canvas = document.querySelector("canvas");
+    const ctx = canvas.getContext("2d");
+    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    resize(); window.onresize = resize;
+    let particles = Array.from({length:50}, () => ({ x: Math.random()*canvas.width, y: Math.random()*canvas.height, r: Math.random()*1.5+1, dx:(Math.random()-0.5)*0.5, dy:(Math.random()-0.5)*0.5 }));
+    function animate(){ ctx.clearRect(0,0,canvas.width,canvas.height); particles.forEach(p=>{ ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fillStyle="rgba(100,255,218,0.2)"; ctx.fill(); p.x+=p.dx; p.y+=p.dy; if(p.x<0||p.x>canvas.width) p.dx*=-1; if(p.y<0||p.y>canvas.height) p.dy*=-1; }); requestAnimationFrame(animate); }
+    animate();
+
+    const observer = new IntersectionObserver(entries=>{ 
+        entries.forEach(e => { if(e.isIntersecting) e.target.classList.add("show"); }); 
+    },{threshold: 0.1});
+    document.querySelectorAll(".hidden").forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>

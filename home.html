@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Roadmap | Roadmap</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0a0a0c;
+            --accent-primary: #64ffda;
+            --accent-secondary: #f48fb1;
+            --glass: rgba(255, 255, 255, 0.05);
+            --text-main: #e0e0e0;
+            --text-dim: #b0b0b0;
+        }
+
+        /* NAVIGATION BAR (Adding back for multi-page support) */
+        .nav-menu {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            display: flex;
+            gap: 20px;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 10px 25px;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-menu a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .nav-menu a.active, .nav-menu a:hover {
+            color: var(--accent-primary);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .bg-glow {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, #1a1a2e, #0a0a0c);
+            z-index: -2;
+        }
+
+        canvas { position: fixed; inset: 0; z-index: -1; opacity: 0.5; }
+
+        section {
+            min-height: 100vh;
+            padding: 100px 20px;
+            max-width: 1000px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            text-align: center;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .glass-card {
+            width: 100%;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: 0.3s;
+        }
+
+        .cards-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .roadmap-card h3 { color: var(--accent-primary); margin-bottom: 15px; font-family: 'Fira Code', monospace;}
+        
+        .tag {
+            font-size: 0.7rem;
+            background: rgba(100, 255, 218, 0.1);
+            color: var(--accent-primary);
+            padding: 4px 10px;
+            border-radius: 4px;
+            margin-right: 5px;
+            display: inline-block;
+            margin-top: 15px;
+        }
+
+        .hidden { opacity: 0; transform: translateY(30px); transition: 1s ease; }
+        .show { opacity: 1; transform: translateY(0); }
+
+        footer { padding: 40px; text-align: center; font-size: 0.8rem; color: var(--text-dim); }
+        /* --- MOBILE RESPONSIVE UPDATES --- */
+
+@media (max-width: 768px) {
+    /* 1. Nav Menu ko mobile ke liye adjust kiya */
+    .nav-menu {
+        width: 90%;
+        bottom: 20px; /* Mobile par menu niche zyada comfortable hota hai */
+        top: auto;
+        padding: 12px 15px;
+        justify-content: space-around;
+        gap: 10px;
+    }
+
+    .nav-menu a {
+        font-size: 0.7rem; /* Chota font mobile screen ke liye */
+    }
+
+    /* 2. Section padding kam ki */
+    section {
+        padding: 60px 15px;
+    }
+
+    /* 3. Hero Text size handle kiya */
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+
+    /* 4. Glass cards ki padding kam ki taaki screen space bache */
+    .glass-card {
+        padding: 25px 20px;
+    }
+
+    /* 5. Grid ko 1 column kar diya (Desktop pe 2 rahega) */
+    .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    /* 6. Footer ki jagah thodi upar ki (Kyunki nav-menu niche hai) */
+    footer {
+        padding-bottom: 100px;
+    }
+}
+
+/* Chote phones ke liye (iPhone SE etc) */
+@media (max-width: 400px) {
+    .nav-menu a {
+        font-size: 0.6rem;
+        letter-spacing: 0px;
+    }
+    
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+}
+
+    </style>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+<canvas id="canvas"></canvas>
+
+<nav class="nav-menu">
+    <a href="home.html" class="active">Roadmap</a>
+    <a href="reflections.html">Reflections</a>
+    <a href="vault.html">Vault</a>
+    <a href="message.html">Message</a>
+</nav>
+
+<section class="hero">
+    <h1>
+        Academic Roadmap<br>
+        <span style="font-size:0.6em; color: var(--text-dim);">A Senior's Guide to Semester 01</span>
+    </h1>
+    <p class="tech-font" style="color: var(--accent-primary);">
+        system.init("Success_Strategy");
+    </p>
+</section>
+
+<section class="hidden">
+    <div class="glass-card">
+        <h2 class="tech-font" style="color:var(--accent-secondary)">// 01. Programming Logic & Design</h2>
+        <p style="color:var(--text-dim); line-height:1.8; margin-top:15px;">
+            Logic is the foundation. Before writing code, master <b>Flowcharts</b> and <b>Pseudocode</b>. It's about how you solve a problem, not just the syntax.
+        </p>
+        <div class="tag">#ControlStructures</div>
+        <div class="tag">#Algorithms</div>
+    </div>
+</section>
+
+<section class="hidden">
+    <div class="cards-grid">
+        <div class="glass-card roadmap-card">
+            <h3>HTML5 Foundation</h3>
+            <p style="color:var(--text-dim);">Focus on Semantic tags. Building a clean structure is like building the skeleton of a web application.</p>
+            <div class="tag">#WebSemantics</div>
+        </div>
+        <div class="glass-card roadmap-card">
+            <h3>CSS3 Aesthetics</h3>
+            <p style="color:var(--text-dim);">Master <b>Flexbox</b> and <b>Grid</b>. Once you control the layout, you can build any design you imagine.</p>
+            <div class="tag">#ResponsiveUI</div>
+        </div>
+    </div>
+</section>
+
+<section class="hidden">
+    <div class="glass-card" style="border-left: 4px solid var(--accent-primary);">
+        <h2 class="tech-font">Senior's Pro-Tip</h2>
+        <p style="color:var(--text-dim); margin-top:15px;">
+            "Whenever you feel stuck with a bug, try explaining your code to someone (or me). The moment you speak the logic out loud, you'll find the error."
+        </p>
+    </div>
+</section>
+
+<footer>
+    MENTORSHIP MODE • 2026 • STATUS: ACTIVE
+</footer>
+
+<script>
+    // Canvas & Animation Script (Same as your original)
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    resize();
+    window.addEventListener("resize", resize);
+
+    let particles = Array.from({length:50}, () => ({
+        x: Math.random()*canvas.width, y: Math.random()*canvas.height,
+        r: Math.random()*2+1, dx:(Math.random()-0.5)*0.5, dy:(Math.random()-0.5)*0.5
+    }));
+
+    function animate(){
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        particles.forEach(p=>{
+            ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+            ctx.fillStyle="rgba(100,255,218,0.2)"; ctx.fill();
+            p.x+=p.dx; p.y+=p.dy;
+            if(p.x<0||p.x>canvas.width) p.dx*=-1; if(p.y<0||p.y>canvas.height) p.dy*=-1;
+        });
+        requestAnimationFrame(animate);
+    }
+    animate();
+
+    const observer = new IntersectionObserver(entries=>{
+        entries.forEach(e=>e.isIntersecting && e.target.classList.add("show"));
+    },{threshold:0.1});
+    document.querySelectorAll(".hidden").forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
