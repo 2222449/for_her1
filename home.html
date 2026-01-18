@@ -17,7 +17,7 @@
             --text-dim: #b0b0b0;
         }
 
-        /* NAVIGATION BAR (Adding back for multi-page support) */
+        /* --- NAVIGATION BAR --- */
         .nav-menu {
             position: fixed;
             top: 20px;
@@ -44,6 +44,7 @@
 
         .nav-menu a.active, .nav-menu a:hover {
             color: var(--accent-primary);
+            text-shadow: 0 0 8px var(--accent-primary);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
@@ -76,7 +77,7 @@
         }
 
         .hero h1 {
-            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-size: clamp(2.2rem, 6vw, 4rem);
             text-align: center;
             background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
             -webkit-background-clip: text;
@@ -87,11 +88,16 @@
         .glass-card {
             width: 100%;
             background: var(--glass);
-            backdrop-filter: blur(10px);
+            backdrop-filter: blur(15px);
             border-radius: 20px;
             padding: 40px;
-            border: 1px solid rgba(255,255,255,0.1);
-            transition: 0.3s;
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: 0.4s ease;
+        }
+
+        .glass-card:hover {
+            border: 1px solid var(--accent-primary);
+            transform: translateY(-5px);
         }
 
         .cards-grid {
@@ -102,8 +108,6 @@
             margin-top: 40px;
         }
 
-        .roadmap-card h3 { color: var(--accent-primary); margin-bottom: 15px; font-family: 'Fira Code', monospace;}
-        
         .tag {
             font-size: 0.7rem;
             background: rgba(100, 255, 218, 0.1);
@@ -118,63 +122,26 @@
         .hidden { opacity: 0; transform: translateY(30px); transition: 1s ease; }
         .show { opacity: 1; transform: translateY(0); }
 
+        /* Privacy Note Style */
+        .privacy-note {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.75rem;
+            color: var(--accent-secondary);
+            border: 1px solid var(--accent-secondary);
+            padding: 10px 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            opacity: 0.8;
+        }
+
         footer { padding: 40px; text-align: center; font-size: 0.8rem; color: var(--text-dim); }
-        /* --- MOBILE RESPONSIVE UPDATES --- */
 
-@media (max-width: 768px) {
-    /* 1. Nav Menu ko mobile ke liye adjust kiya */
-    .nav-menu {
-        width: 90%;
-        bottom: 20px; /* Mobile par menu niche zyada comfortable hota hai */
-        top: auto;
-        padding: 12px 15px;
-        justify-content: space-around;
-        gap: 10px;
-    }
-
-    .nav-menu a {
-        font-size: 0.7rem; /* Chota font mobile screen ke liye */
-    }
-
-    /* 2. Section padding kam ki */
-    section {
-        padding: 60px 15px;
-    }
-
-    /* 3. Hero Text size handle kiya */
-    .hero h1 {
-        font-size: 2.2rem;
-    }
-
-    /* 4. Glass cards ki padding kam ki taaki screen space bache */
-    .glass-card {
-        padding: 25px 20px;
-    }
-
-    /* 5. Grid ko 1 column kar diya (Desktop pe 2 rahega) */
-    .cards-grid {
-        grid-template-columns: 1fr;
-        gap: 15px;
-    }
-
-    /* 6. Footer ki jagah thodi upar ki (Kyunki nav-menu niche hai) */
-    footer {
-        padding-bottom: 100px;
-    }
-}
-
-/* Chote phones ke liye (iPhone SE etc) */
-@media (max-width: 400px) {
-    .nav-menu a {
-        font-size: 0.6rem;
-        letter-spacing: 0px;
-    }
-    
-    .hero h1 {
-        font-size: 1.8rem;
-    }
-}
-
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .nav-menu { width: 95%; bottom: 20px; top: auto; padding: 15px; }
+            section { padding: 80px 15px; }
+            .hero h1 { font-size: 2.5rem; }
+        }
     </style>
 </head>
 <body>
@@ -190,56 +157,81 @@
 </nav>
 
 <section class="hero">
+    <div class="privacy-note hidden">
+        // [ENCRYPTED] For your eyes only. Let's keep this space between us.
+    </div>
+    
     <h1>
         Academic Roadmap<br>
-        <span style="font-size:0.6em; color: var(--text-dim);">A Senior's Guide to Semester 01</span>
+        <span style="font-size:0.5em; color: var(--text-dim); font-weight: 300; letter-spacing: 2px;">SEMESTER 01 BLUEPRINT</span>
     </h1>
-    <p class="tech-font" style="color: var(--accent-primary);">
-        system.init("Success_Strategy");
+    <p class="tech-font" style="color: var(--accent-primary); font-family: 'Fira Code';">
+        $> initialize_private_mentorship.exe
     </p>
 </section>
 
 <section class="hidden">
     <div class="glass-card">
-        <h2 class="tech-font" style="color:var(--accent-secondary)">// 01. Programming Logic & Design</h2>
+        <h2 class="tech-font" style="color:var(--accent-secondary)">// 01. Programming Logic</h2>
         <p style="color:var(--text-dim); line-height:1.8; margin-top:15px;">
-            Logic is the foundation. Before writing code, master <b>Flowcharts</b> and <b>Pseudocode</b>. It's about how you solve a problem, not just the syntax.
+            Don't rush into syntax. Master <b>Flowcharts</b> first. Once you can visualize the solution, the code will follow naturally.
         </p>
-        <div class="tag">#ControlStructures</div>
-        <div class="tag">#Algorithms</div>
+        <div class="tag">#LogicalThinking</div> <div class="tag">#Pseudocode</div>
     </div>
 </section>
 
 <section class="hidden">
     <div class="cards-grid">
-        <div class="glass-card roadmap-card">
-            <h3>HTML5 Foundation</h3>
-            <p style="color:var(--text-dim);">Focus on Semantic tags. Building a clean structure is like building the skeleton of a web application.</p>
-            <div class="tag">#WebSemantics</div>
+        <div class="glass-card">
+            <h3 style="color: var(--accent-primary);">Web Skeleton</h3>
+            <p style="color:var(--text-dim);">Semantic HTML is not just tags; it's the structure of your thoughts in the digital world.</p>
         </div>
-        <div class="glass-card roadmap-card">
-            <h3>CSS3 Aesthetics</h3>
-            <p style="color:var(--text-dim);">Master <b>Flexbox</b> and <b>Grid</b>. Once you control the layout, you can build any design you imagine.</p>
-            <div class="tag">#ResponsiveUI</div>
+        <div class="glass-card">
+            <h3 style="color: var(--accent-primary);">Visual Design</h3>
+            <p style="color:var(--text-dim);">CSS is your tool for creativity. Focus on <b>Flexbox</b>—it makes everything fit perfectly.</p>
         </div>
     </div>
 </section>
 
 <section class="hidden">
-    <div class="glass-card" style="border-left: 4px solid var(--accent-primary);">
-        <h2 class="tech-font">Senior's Pro-Tip</h2>
-        <p style="color:var(--text-dim); margin-top:15px;">
-            "Whenever you feel stuck with a bug, try explaining your code to someone (or me). The moment you speak the logic out loud, you'll find the error."
+    <h2 style="margin-bottom: 30px; color: var(--accent-primary);">// Explore the Experience</h2>
+    <div class="cards-grid">
+        <a href="reflections.html" style="text-decoration: none;">
+            <div class="glass-card" style="text-align: center;">
+                <h4 style="color: var(--text-main);">Reflections</h4>
+                <p style="font-size: 0.8rem; color: var(--text-dim); margin-top: 10px;">Our journey, written in words.</p>
+            </div>
+        </a>
+        <a href="vault.html" style="text-decoration: none;">
+            <div class="glass-card" style="text-align: center;">
+                <h4 style="color: var(--text-main);">Vault</h4>
+                <p style="font-size: 0.8rem; color: var(--text-dim); margin-top: 10px;">Safe keeping for our memories.</p>
+            </div>
+        </a>
+        <a href="message.html" style="text-decoration: none;">
+            <div class="glass-card" style="text-align: center;">
+                <h4 style="color: var(--text-main);">Final Message</h4>
+                <p style="font-size: 0.8rem; color: var(--text-dim); margin-top: 10px;">Something straight from the heart.</p>
+            </div>
+        </a>
+    </div>
+</section>
+
+<section class="hidden">
+    <div class="glass-card" style="border-left: 4px solid var(--accent-secondary); background: rgba(244, 143, 177, 0.05);">
+        <h2 class="tech-font">A Note from Your Senior</h2>
+        <p style="color:var(--text-dim); margin-top:15px; font-style: italic;">
+            "This roadmap is just a guide, but your potential is limitless. I'm here for every bug, every doubt, and every win."
         </p>
     </div>
 </section>
 
 <footer>
-    MENTORSHIP MODE • 2026 • STATUS: ACTIVE
+    ONLY FOR SU SU MA • PERSONAL ENCRYPTED ACCESS • 2026
 </footer>
 
 <script>
-    // Canvas & Animation Script (Same as your original)
+    // Canvas & Animation Script
     const canvas = document.getElementById("canvas");
     const ctx = canvas.getContext("2d");
     function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
@@ -248,14 +240,14 @@
 
     let particles = Array.from({length:50}, () => ({
         x: Math.random()*canvas.width, y: Math.random()*canvas.height,
-        r: Math.random()*2+1, dx:(Math.random()-0.5)*0.5, dy:(Math.random()-0.5)*0.5
+        r: Math.random()*1.5+1, dx:(Math.random()-0.5)*0.4, dy:(Math.random()-0.5)*0.4
     }));
 
     function animate(){
         ctx.clearRect(0,0,canvas.width,canvas.height);
         particles.forEach(p=>{
             ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-            ctx.fillStyle="rgba(100,255,218,0.2)"; ctx.fill();
+            ctx.fillStyle="rgba(100,255,218,0.15)"; ctx.fill();
             p.x+=p.dx; p.y+=p.dy;
             if(p.x<0||p.x>canvas.width) p.dx*=-1; if(p.y<0||p.y>canvas.height) p.dy*=-1;
         });
