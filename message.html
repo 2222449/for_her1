@@ -100,13 +100,31 @@
         ::-webkit-scrollbar-thumb { background: var(--accent-primary); border-radius: 10px; }
 
         /* --- MOBILE RESPONSIVE --- */
+      /* Mobile Adjustments */
         @media (max-width: 768px) {
-            .nav-menu { width: 90%; top: auto; bottom: 20px; padding: 12px 15px; justify-content: space-around; }
-            .container { padding: 60px 15px; }
-            .terminal-body { padding: 20px; font-size: 0.85rem; }
-            .btn { padding: 10px 25px; font-size: 0.8rem; }
-            footer { padding-bottom: 100px; }
+            .nav-menu { 
+                width: 95%; /* Screen ke hisab se width */
+                bottom: 20px; 
+                top: auto; 
+                padding: 10px 5px; /* Side padding kam ki */
+                gap: 5px; /* Buttons ke beech ka gap minimum kiya */
+                display: flex;
+                justify-content: space-evenly; /* Buttons barabar distribute honge */
+                border-radius: 30px;
+            }
+
+            .nav-menu a { 
+                font-size: 0.6rem; /* Text size thoda aur chota kiya taaki fit ho jaye */
+                letter-spacing: 0.5px; /* Letter spacing kam ki */
+                padding: 5px 2px;
+            }
+
+            section { padding: 60px 15px; }
+            .hero h1 { font-size: 2.2rem; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .glass-card { padding: 25px 20px; }
         }
+      
     </style>
 </head>
 <body>
@@ -145,7 +163,7 @@
 </div>
 
 <script>
-    const text = `Main aapse poori imandari se baat karna chahta hoon, ji. Main waisa insaan nahi hoon jaisa shayad aap soch rahi hain. Main ek accha ladka hoon aur sach kahun toh main sirf aapka dost banna chahta hoon. Bas ek dost—aur kuch nahi.
+    const text = `Main aapse poori Honesty se baat karna chahta hoon, ji (I want to be completely honest with you).... Main waisa insaan nahi hoon jaisa shayad aap soch rahi hain. Main ek accha ladka hoon aur sach kahun toh main sirf aapka dost banna chahta hoon. Bas ek dost—aur kuch nahi.
 
 Ji, main maanta hoon ki mujhme abhi apni pehchan dikhane ka confidence nahi hai kyunki main thoda dara hua hoon. Par jab bhi main aapko dekhta hoon, mujhe ek bahut hi positive energy milti hai. Bas isiliye aapse dosti karne ka mann karta hai. Aapne mujhe Telegram par kitni baar block kiya, par main kabhi panic nahi hua. Maine bas ye socha ki shayad aap interested nahi hain ya shayad aap pehle se kisi relationship mein hain.
 

@@ -130,9 +130,25 @@
         .show { opacity: 1; transform: translateY(0); }
 
         /* --- MOBILE RESPONSIVE --- */
-        @media (max-width: 768px) {
-            .nav-menu { width: 90%; top: auto; bottom: 20px; padding: 12px 15px; justify-content: space-around; }
-            section { padding: 80px 15px 100px; }
+   @media (max-width: 768px) {
+            .nav-menu { 
+                width: 95% !important; /* Screen ke edges tak thodi jagah banai */
+                top: auto; 
+                bottom: 20px; 
+                padding: 10px 4px !important; /* Left-Right padding minimum kar di */
+                display: flex;
+                justify-content: space-evenly; 
+                gap: 2px; 
+            }
+
+            .nav-menu a { 
+                font-size: 0.6rem !important; /* Reflections jaise bade words ke liye chota font */
+                letter-spacing: -0.2px; /* Letters ko thoda paas laya space bachane ke liye */
+                padding: 5px 2px;
+                white-space: nowrap; /* Word ko tutne se rokega */
+            }
+
+            section { padding: 60px 15px 100px; }
             .video-grid { grid-template-columns: 1fr; }
             .audio-item { flex-direction: column; align-items: flex-start; gap: 10px; }
             audio { width: 100%; }
@@ -171,7 +187,7 @@
         </div>
         <div class="glass-card hidden">
             <div class="video-wrapper"><video controls><source src="v3.mp4" type="video/mp4"></video></div>
-            <p style="margin-top: 15px; font-size: 0.75rem; color: var(--accent-primary); font-family: 'Fira Code';">> Tum iss video ke heroine jaise lag rahi ho 😍</p>
+            <p style="margin-top: 15px; font-size: 0.75rem; color: var(--accent-primary); font-family: 'Fira Code';">> Mujhe tum iss video ke heroine jaise lag rati ho 😍</p>
         </div>
         <div class="glass-card hidden">
             <div class="video-wrapper"><video controls><source src="v4.mp4" type="video/mp4"></video></div>
@@ -186,24 +202,28 @@
     <h2 class="section-title show">// Mere Favorite Songs, Ji ✨</h2>
     <div class="audio-list">
         <div class="glass-card audio-item hidden">
-            <div class="audio-info"><h4>Track 01: ARZ_KIYA_HAI</h4><p style="font-size: 0.7rem; color: var(--accent-primary);">For Focus</p></div>
+            <div class="audio-info"><h4>Track 01: ARZ_KIYA_HAI</h4><p style="font-size: 0.7rem; color: var(--accent-primary);">For You, Always</p></div>
             <audio controls><source src="a1.mp3" type="audio/mpeg"></audio>
         </div>
         <div class="glass-card audio-item hidden">
-            <div class="audio-info"><h4>Track 02: Kalank_NAHI_ISQH_HAI</h4><p style="font-size: 0.7rem; color: var(--accent-primary);">For Reflections</p></div>
+            <div class="audio-info"><h4>Track 02: Kalank_NAHI_ISQH_HAI</h4><p style="font-size: 0.7rem; color: var(--accent-primary);">Kajal se bhi zyada gehra hai yeh ishq...</p></div>
             <audio controls><source src="a2.mp3" type="audio/mpeg"></audio>
         </div>
         <div class="glass-card audio-item hidden">
-            <div class="audio-info"><h4>Track 03: MAIN_AA_LIKHUN_TU_AA_JAAYE</h4><p style="font-size: 0.7rem; color: var(--accent-primary);">For Logic Building</p></div>
+            <div class="audio-info"><h4>Track 03: MAIN_AA_LIKHUN_TU_AA_JAAYE</h4><p style="font-size: 0.7rem; color: var(--accent-primary);">Main 'Tum' likhun aur tum aa jao, kaash aisa hota.</p></div>
             <audio controls><source src="a3.mp3" type="audio/mpeg"></audio>
         </div>
         <div class="glass-card audio-item hidden">
-            <div class="audio-info"><h4>Track 04: AKIYAAN </h4><p style="font-size: 0.7rem; color: var(--accent-primary);">For Peaceful Walks</p></div>
+            <div class="audio-info"><h4>Track 04: AKIYAAN </h4><p style="font-size: 0.7rem; color: var(--accent-primary);">Let our eyes meet, so my heart can finally find peace.</p></div>
             <audio controls><source src="a4.mp3" type="audio/mpeg"></audio>
         </div>
         <div class="glass-card audio-item hidden">
-            <div class="audio-info"><h4>Track 05: NADIYON_SA_</h4><p style="font-size: 0.7rem; color: var(--accent-primary);">Highly Recommended</p></div>
+            <div class="audio-info"><h4>Track 05: Mere husn ke ilaawa kabhi dil bhi maang lo na...</h4><p style="font-size: 0.7rem; color: var(--accent-primary);">Beyond my beauty, try asking for my heart sometime</p></div>
             <audio controls><source src="a5.mp3" type="audio/mpeg"></audio>
+        </div>
+         <div class="glass-card audio-item hidden">
+            <div class="audio-info"><h4>Track 06: Tum_Mere_Ho </h4><p style="font-size: 0.7rem; color: var(--accent-primary);">Even if you never arrive, my heart will always choose you.</p></div>
+            <audio controls><source src="a6.mp3" type="audio/mpeg"></audio>
         </div>
     </div>
 </section>

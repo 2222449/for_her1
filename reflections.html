@@ -109,12 +109,29 @@
         footer { padding: 40px; text-align: center; font-size: 0.8rem; color: var(--text-dim); }
 
         /* --- MOBILE RESPONSIVE --- */
+   /* Mobile Adjustments */
         @media (max-width: 768px) {
-            .nav-menu { width: 90%; top: auto; bottom: 20px; padding: 12px 15px; justify-content: space-around; }
+            .nav-menu { 
+                width: 95%; /* Screen ke hisab se width */
+                bottom: 20px; 
+                top: auto; 
+                padding: 10px 5px; /* Side padding kam ki */
+                gap: 5px; /* Buttons ke beech ka gap minimum kiya */
+                display: flex;
+                justify-content: space-evenly; /* Buttons barabar distribute honge */
+                border-radius: 30px;
+            }
+
+            .nav-menu a { 
+                font-size: 0.6rem; /* Text size thoda aur chota kiya taaki fit ho jaye */
+                letter-spacing: 0.5px; /* Letter spacing kam ki */
+                padding: 5px 2px;
+            }
+
             section { padding: 60px 15px; }
             .hero h1 { font-size: 2.2rem; }
+            .cards-grid { grid-template-columns: 1fr; }
             .glass-card { padding: 25px 20px; }
-            footer { padding-bottom: 100px; }
         }
     </style>
 </head>
